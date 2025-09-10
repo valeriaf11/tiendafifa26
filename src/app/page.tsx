@@ -1,103 +1,163 @@
-import Image from "next/image";
+import Link from "next/link";
+import { FaInstagram, FaYoutube, FaLinkedin, FaFacebook } from "react-icons/fa";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="min-h-screen flex flex-col bg-white text-black">
+     
+      <header className="w-full bg-[#BFF205] flex items-center justify-between px-6 py-3">
+        
+        <div className="text-2xl font-bold">⚽</div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+       
+        <nav className="flex gap-3">
+          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
+            Productos
+          </Link>
+          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
+            Soluciones
+          </Link>
+          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
+            Comunidad
+          </Link>
+          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
+            Recursos
+          </Link>
+          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
+            Precios
+          </Link>
+          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
+            Contacto
+          </Link>
+          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
+            Enlace
+          </Link>
+        </nav>
+
+      
+        <div className="flex gap-2 items-center">
+          <Link
+            href="#"
+            className="bg-white text-black px-4 py-2 rounded-md border border-black text-sm"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Iniciar sesión
+          </Link>
+          <Link
+            href="#"
+            className="bg-black text-white px-4 py-2 rounded-md text-sm border border-black"
           >
-            Read our docs
-          </a>
+            Registrarse
+          </Link>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </header>
+
+    
+      <section className="flex flex-col items-center justify-center flex-1 py-12 px-4">
+        <h1 className="text-5xl font-bold">Copa Mundial de la FIFA 2026</h1>
+        <p className="text-xl text-black mt-2 font-extrabold">
+         Artículos de fútbol
+        </p>
+
+  
+        <form className="bg-white border rounded-md p-6 mt-8 w-full max-w-sm shadow-md flex flex-col gap-4">
+          <div>
+            <label className="block text-sm mb-1">Nombre</label>
+            <input
+              type="text"
+              className="w-full border rounded-md px-3 py-2"
+              placeholder="Juan"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm mb-1">Apellido</label>
+            <input
+              type="text"
+              className="w-full border rounded-md px-3 py-2"
+              placeholder="Pérez"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm mb-1">Correo electrónico</label>
+            <input
+              type="email"
+              className="w-full border rounded-md px-3 py-2"
+              placeholder="correo@ejemplo.com"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm mb-1">Mensaje</label>
+            <textarea
+              className="w-full border rounded-md px-3 py-2"
+              placeholder="Escribe tu mensaje..."
+              rows={4}
+            />
+          </div>
+
+          
+          <Link
+            href="/gracias"
+            className="bg-black text-white w-full text-center py-2 rounded-md font-semibold"
+          >
+            Enviar
+          </Link>
+        </form>
+      </section>
+
+      
+      <footer className="bg-gray-50 border-t px-6 py-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-gray-600">
+        <div className="flex flex-col gap-2">
+          <div className="flex gap-3 text-xl">
+            <FaFacebook className="hover:text-black cursor-pointer" />
+            <FaInstagram className="hover:text-black cursor-pointer" />
+            <FaYoutube className="hover:text-black cursor-pointer" />
+            <FaLinkedin className="hover:text-black cursor-pointer" />
+          </div>
+        </div>
+
+        <div>
+          <h3 className="font-bold mb-2">Casos de uso</h3>
+          <ul className="space-y-1">
+            <li>Diseño de interfaz de usuario</li>
+            <li>Diseño de experiencia de usuario</li>
+            <li>Wireframing</li>
+            <li>Diagramas</li>
+            <li>Lluvia de ideas</li>
+            <li>Pizarrón en línea</li>
+            <li>Colaboración en equipo</li>
+          </ul>
+        </div>
+
+        <div className="grid grid-cols-2 gap-6">
+          <div>
+            <h3 className="font-bold mb-2">Explorar</h3>
+            <ul className="space-y-1">
+              <li>Diseño</li>
+              <li>Prototipado</li>
+              <li>Características de desarrollo</li>
+              <li>Sistemas de diseño</li>
+              <li>Características de diseño</li>
+              <li>Proceso de diseño</li>
+              <li>FigJam</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-bold mb-2">Recursos</h3>
+            <ul className="space-y-1">
+              <li>Blog</li>
+              <li>Mejores prácticas</li>
+              <li>Colores</li>
+              <li>Rueda de colores</li>
+              <li>Apoyo</li>
+              <li>Desarrolladores</li>
+              <li>Biblioteca de recursos</li>
+            </ul>
+          </div>
+        </div>
       </footer>
-    </div>
+    </main>
   );
 }
