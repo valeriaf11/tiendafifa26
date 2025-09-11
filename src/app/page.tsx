@@ -3,13 +3,12 @@ import { FaInstagram, FaYoutube, FaLinkedin, FaFacebook } from "react-icons/fa";
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col bg-white text-black">
-     
-      <header className="w-full bg-[#BFF205] flex items-center justify-between px-6 py-3">
-        
+ <main className="min-h-screen flex flex-col bg-[#D0C5E0] text-black">
+
+    
+      <header className="w-full bg-[#BFF205] flex items-center justify-between px-6 py-3 border-b border-black">
         <div className="text-2xl font-bold">⚽</div>
 
-       
         <nav className="flex gap-3">
           <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
             Productos
@@ -34,71 +33,44 @@ export default function Home() {
           </Link>
         </nav>
 
-      
         <div className="flex gap-2 items-center">
-          <Link
-            href="#"
-            className="bg-white text-black px-4 py-2 rounded-md border border-black text-sm"
-          >
+          <Link href="/" className="bg-white text-black px-4 py-2 rounded-md border border-black text-sm">
             Iniciar sesión
           </Link>
-          <Link
-            href="#"
-            className="bg-black text-white px-4 py-2 rounded-md text-sm border border-black"
-          >
+          <Link href="#" className="bg-black text-white px-4 py-2 rounded-md text-sm border border-black">
             Registrarse
           </Link>
         </div>
       </header>
 
-    
       <section className="flex flex-col items-center justify-center flex-1 py-12 px-4">
         <h1 className="text-5xl font-bold">Copa Mundial de la FIFA 2026</h1>
-        <p className="text-xl text-black mt-2 font-extrabold">
-         Artículos de fútbol
-        </p>
+        <p className="text-xl text-black mt-2 font-extrabold">Artículos de fútbol</p>
 
-  
         <form className="bg-white border rounded-md p-6 mt-8 w-full max-w-sm shadow-md flex flex-col gap-4">
           <div>
             <label className="block text-sm mb-1">Nombre</label>
-            <input
-              type="text"
-              className="w-full border rounded-md px-3 py-2"
-              placeholder="Juan"
-            />
+            <input type="text" className="w-full border rounded-md px-3 py-2" placeholder="Juan" />
           </div>
 
           <div>
             <label className="block text-sm mb-1">Apellido</label>
-            <input
-              type="text"
-              className="w-full border rounded-md px-3 py-2"
-              placeholder="Pérez"
-            />
+            <input type="text" className="w-full border rounded-md px-3 py-2" placeholder="Pérez" />
           </div>
 
           <div>
             <label className="block text-sm mb-1">Correo electrónico</label>
-            <input
-              type="email"
-              className="w-full border rounded-md px-3 py-2"
-              placeholder="correo@ejemplo.com"
-            />
+            <input type="email" className="w-full border rounded-md px-3 py-2" placeholder="correo@ejemplo.com" />
           </div>
 
           <div>
             <label className="block text-sm mb-1">Mensaje</label>
-            <textarea
-              className="w-full border rounded-md px-3 py-2"
-              placeholder="Escribe tu mensaje..."
-              rows={4}
-            />
+            <textarea className="w-full border rounded-md px-3 py-2" placeholder="Escribe tu mensaje..." rows={4} />
           </div>
 
-          
+         
           <Link
-            href="/gracias"
+            href="/productos"
             className="bg-black text-white w-full text-center py-2 rounded-md font-semibold"
           >
             Enviar
