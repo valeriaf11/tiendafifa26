@@ -1,8 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { FaInstagram, FaYoutube, FaLinkedin, FaFacebook, FaBars, FaTimes } from "react-icons/fa";
+
+// Interfaces
+interface ProductoCardProps {
+  img: string;
+  nombre: string;
+  desc: string;
+  precio: number;
+}
+
+interface SidebarContentProps {
+  precio: number;
+  setPrecio: React.Dispatch<React.SetStateAction<number>>;
+}
 
 export default function ProductosPage() {
   const [precio, setPrecio] = useState(500);
@@ -16,30 +30,15 @@ export default function ProductosPage() {
 
         {/* Desktop menu */}
         <nav className="hidden md:flex gap-3">
-          {[
-            "Productos",
-            "Soluciones",
-            "Comunidad",
-            "Recursos",
-            "Precios",
-            "Contacto",
-            "Enlace",
-          ].map((item, idx) => (
-            <Link
-              key={idx}
-              href="#"
-              className="bg-white text-black px-3 py-1 rounded-md text-sm"
-            >
+          {["Productos","Soluciones","Comunidad","Recursos","Precios","Contacto","Enlace"].map((item, idx) => (
+            <Link key={idx} href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm">
               {item}
             </Link>
           ))}
         </nav>
 
         {/* Mobile menu button */}
-        <button
-          className="md:hidden text-black text-2xl"
-          onClick={() => setSidebarOpen(true)}
-        >
+        <button className="md:hidden text-black text-2xl" onClick={() => setSidebarOpen(true)}>
           <FaBars />
         </button>
       </header>
@@ -53,15 +52,9 @@ export default function ProductosPage() {
         {/* Sidebar - mobile */}
         {sidebarOpen && (
           <div className="fixed inset-0 z-50 flex">
-            <div
-              className="fixed inset-0 bg-black opacity-50"
-              onClick={() => setSidebarOpen(false)}
-            ></div>
+            <div className="fixed inset-0 bg-black opacity-50" onClick={() => setSidebarOpen(false)}></div>
             <aside className="relative w-64 bg-white p-4 rounded shadow text-sm animate-slide-in">
-              <button
-                className="absolute top-2 right-2 text-xl"
-                onClick={() => setSidebarOpen(false)}
-              >
+              <button className="absolute top-2 right-2 text-xl" onClick={() => setSidebarOpen(false)}>
                 <FaTimes />
               </button>
               <SidebarContent precio={precio} setPrecio={setPrecio} />
@@ -79,16 +72,11 @@ export default function ProductosPage() {
               className="px-3 py-2 rounded-md w-full md:w-1/3 bg-white focus:bg-white focus:ring-2 focus:ring-[#BFF205] focus:outline-none transition-colors"
             />
             <div className="flex flex-wrap gap-2">
-              {["Nuevo", "Precio ascendente", "Precio descendente", "Clasificación"].map(
-                (filtro) => (
-                  <button
-                    key={filtro}
-                    className="px-3 py-2 rounded-md bg-white hover:bg-[#BFF205] hover:text-white transition-colors font-medium"
-                  >
-                    {filtro}
-                  </button>
-                )
-              )}
+              {["Nuevo", "Precio ascendente", "Precio descendente", "Clasificación"].map((filtro) => (
+                <button key={filtro} className="px-3 py-2 rounded-md bg-white hover:bg-[#BFF205] hover:text-white transition-colors font-medium">
+                  {filtro}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -155,8 +143,8 @@ export default function ProductosPage() {
   );
 }
 
-// Componente Sidebar
-function SidebarContent({ precio, setPrecio }: { precio: number; setPrecio: any }) {
+// Sidebar
+function SidebarContent({ precio, setPrecio }: SidebarContentProps) {
   return (
     <>
       <h2 className="font-bold mb-4">Palabras clave</h2>
@@ -172,14 +160,10 @@ function SidebarContent({ precio, setPrecio }: { precio: number; setPrecio: any 
             <input type="checkbox" defaultChecked={true} /> {item}
           </h3>
           <p className="text-gray-600 text-xs">
-            {item === "Balones" &&
-              "Balones oficiales, de entrenamiento y de colección. Desde talla 3 hasta 5."}
-            {item === "Jersey" &&
-              "Camisetas oficiales y réplicas de tus equipos y selecciones favoritas."}
-            {item === "Conjuntos" &&
-              "Conjuntos deportivos completos con jersey, short y accesorios."}
-            {item === "Calcetas Deportivas" &&
-              "Calcetas de compresión, antideslizantes y con diseño temático de fútbol."}
+            {item === "Balones" && "Balones oficiales, de entrenamiento y de colección. Desde talla 3 hasta 5."}
+            {item === "Jersey" && "Camisetas oficiales y réplicas de tus equipos y selecciones favoritas."}
+            {item === "Conjuntos" && "Conjuntos deportivos completos con jersey, short y accesorios."}
+            {item === "Calcetas Deportivas" && "Calcetas de compresión, antideslizantes y con diseño temático de fútbol."}
           </p>
         </div>
       ))}
@@ -191,8 +175,8 @@ function SidebarContent({ precio, setPrecio }: { precio: number; setPrecio: any 
       </div>
       <input
         type="range"
-        min="30"
-        max="1000"
+        min={30}
+        max={1000}
         value={precio}
         onChange={(e) => setPrecio(Number(e.target.value))}
         className="w-full mt-2"
@@ -200,48 +184,36 @@ function SidebarContent({ precio, setPrecio }: { precio: number; setPrecio: any 
 
       <h3 className="font-semibold mt-6">Color</h3>
       <ul className="space-y-1">
-        <li>
-          <input type="checkbox" className="mr-2" /> 🟢 Verde intenso
-        </li>
-        <li>
-          <input type="checkbox" className="mr-2" /> 🟣 Púrpura
-        </li>
-        <li>
-          <input type="checkbox" className="mr-2" /> 🔵 Azul intenso
-        </li>
+        <li><input type="checkbox" className="mr-2" /> 🟢 Verde intenso</li>
+        <li><input type="checkbox" className="mr-2" /> 🟣 Púrpura</li>
+        <li><input type="checkbox" className="mr-2" /> 🔵 Azul intenso</li>
       </ul>
 
       <h3 className="font-semibold mt-6">Por Categoría de Usuario</h3>
       <ul className="space-y-1">
-        <li>
-          <input type="checkbox" defaultChecked={true} className="mr-2" /> Niños
-          (2-14 años)
-        </li>
-        <li>
-          <input type="checkbox" defaultChecked={true} className="mr-2" /> Jóvenes
-          y Adultos
-        </li>
-        <li>
-          <input type="checkbox" className="mr-2" /> Unisex
-        </li>
+        <li><input type="checkbox" defaultChecked className="mr-2" /> Niños (2-14 años)</li>
+        <li><input type="checkbox" defaultChecked className="mr-2" /> Jóvenes y Adultos</li>
+        <li><input type="checkbox" className="mr-2" /> Unisex</li>
       </ul>
     </>
   );
 }
 
-// Componente Producto
-function ProductoCard({ img, nombre, desc, precio }: any) {
+// Producto
+function ProductoCard({ img, nombre, desc, precio }: ProductoCardProps) {
   return (
-    <div className="bg-white rounded shadow p-3 flex flex-col justify-between h-[380px]">
-      <img src={img} alt={nombre} className="w-full h-40 object-contain mb-3" />
+    <div className="bg-white rounded shadow p-3 flex flex-col h-[380px]">
+      <div className="relative w-full h-40 mb-3">
+        <Image src={img} alt={nombre} fill className="object-contain" />
+      </div>
       <h3 className="font-medium">{nombre}</h3>
-      <p className="text-gray-600 text-xs flex-1">{desc}</p>
+      <p className="text-gray-600 text-xs flex-1 overflow-hidden line-clamp-3">{desc}</p>
       <p className="mt-2 font-semibold">${precio}</p>
     </div>
   );
 }
 
-// Componente Footer
+// Footer
 function Footer() {
   return (
     <footer className="bg-gray-50 border-t px-6 py-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-gray-600">
