@@ -43,6 +43,7 @@ export default function ProductosPage() {
         </button>
       </header>
 
+      {/* Contenedor principal */}
       <div className="flex flex-1 p-6 space-x-6">
         {/* Sidebar - desktop */}
         <aside className="hidden md:block w-64 bg-white p-4 rounded shadow text-sm">
@@ -51,10 +52,19 @@ export default function ProductosPage() {
 
         {/* Sidebar - mobile */}
         {sidebarOpen && (
-          <div className="fixed inset-0 z-50 flex">
-            <div className="fixed inset-0 bg-black opacity-50" onClick={() => setSidebarOpen(false)}></div>
-            <aside className="relative w-64 bg-white p-4 rounded shadow text-sm animate-slide-in">
-              <button className="absolute top-2 right-2 text-xl" onClick={() => setSidebarOpen(false)}>
+          <div className="fixed inset-0 z-50 md:hidden">
+            {/* Fondo oscuro */}
+            <div
+              className="absolute inset-0 bg-black opacity-50"
+              onClick={() => setSidebarOpen(false)}
+            />
+
+            {/* Sidebar deslizable */}
+            <aside className="fixed top-0 left-0 h-full w-64 bg-white p-4 shadow transform transition-transform duration-300 ease-in-out">
+              <button
+                className="absolute top-2 right-2 text-xl"
+                onClick={() => setSidebarOpen(false)}
+              >
                 <FaTimes />
               </button>
               <SidebarContent precio={precio} setPrecio={setPrecio} />
@@ -124,21 +134,6 @@ export default function ProductosPage() {
 
       {/* Footer */}
       <Footer />
-
-      {/* Animations para Tailwind */}
-      <style jsx>{`
-        @keyframes slide-in {
-          0% {
-            transform: translateX(-100%);
-          }
-          100% {
-            transform: translateX(0);
-          }
-        }
-        .animate-slide-in {
-          animation: slide-in 0.3s ease-out forwards;
-        }
-      `}</style>
     </main>
   );
 }
@@ -157,7 +152,7 @@ function SidebarContent({ precio, setPrecio }: SidebarContentProps) {
       {["Balones", "Jersey", "Conjuntos", "Calcetas Deportivas"].map((item) => (
         <div key={item} className="mt-6">
           <h3 className="font-semibold flex items-center gap-2">
-            <input type="checkbox" defaultChecked={true} /> {item}
+            <input type="checkbox" defaultChecked /> {item}
           </h3>
           <p className="text-gray-600 text-xs">
             {item === "Balones" && "Balones oficiales, de entrenamiento y de colección. Desde talla 3 hasta 5."}
