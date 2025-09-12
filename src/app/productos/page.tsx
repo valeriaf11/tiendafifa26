@@ -59,8 +59,8 @@ export default function ProductosPage() {
               onClick={() => setSidebarOpen(false)}
             />
 
-            {/* Sidebar deslizable */}
-            <aside className="fixed top-0 left-0 h-full w-64 bg-white p-4 shadow transform transition-transform duration-300 ease-in-out">
+            {/* Sidebar deslizable con scroll */}
+            <aside className="fixed top-0 left-0 h-full w-64 bg-white p-4 shadow transform transition-transform duration-300 ease-in-out overflow-y-auto">
               <button
                 className="absolute top-2 right-2 text-xl"
                 onClick={() => setSidebarOpen(false)}
