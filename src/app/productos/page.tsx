@@ -29,22 +29,21 @@ interface ProductoCardProps {
 interface SidebarContentProps {
   precio: number;
   setPrecio: React.Dispatch<React.SetStateAction<number>>;
-  onApplyPrice: () => void; // <- botón para aplicar el filtro
+  onApplyPrice: () => void; 
 }
 
 export default function ProductosPage() {
-  // valor del slider
+  
   const [precio, setPrecio] = useState(500);
-  // valor del filtro aplicado
+  
   const [precioTope, setPrecioTope] = useState(1000);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  // estado simple de favoritos por nombre de producto
   const [favs, setFavs] = useState<Record<string, boolean>>({});
   const toggleFav = (key: string) =>
     setFavs((prev) => ({ ...prev, [key]: !prev[key] }));
 
-  // productos centralizados
+  
   const productos: Array<Omit<ProductoCardProps, "isFav" | "onToggleFav">> = [
     {
       img: "https://m.media-amazon.com/images/I/71L56o1+gSL.AC_SX679.jpg",
@@ -98,22 +97,21 @@ export default function ProductosPage() {
     { label: "Productos", href: "#" },
     { label: "Favoritos", href: "#favoritos" },
     { label: "Novedades", href: "#novedades" },
-    { label: "Precios", href: "#precios" },
+    { label: "Envios", href: "#envios" },
     { label: "Contacto", href: "#contacto" },
   ];
 
   return (
     <main className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans">
-      {/* Navbar */}
+    
       <header className="w-full bg-emerald-700 text-white flex items-center justify-between px-6 py-3 border-b border-black/5 sticky top-0 z-30">
         <div className="flex items-center gap-2">
           <span className="size-9 grid place-items-center rounded-full bg-white/15 backdrop-blur">
             <Shirt className="size-5 text-white" />
           </span>
-        <span className="font-semibold tracking-wide">MUNDIAL FIT</span>
+          <span className="font-semibold tracking-wide">MUNDIAL FIT</span>
         </div>
 
-        {/* Desktop menu */}
         <nav className="hidden md:flex gap-3">
           {navItems.map((item) => (
             <Link
@@ -126,7 +124,7 @@ export default function ProductosPage() {
           ))}
         </nav>
 
-        {/* Mobile menu button */}
+       
         <button
           className="md:hidden text-white text-2xl"
           onClick={() => setSidebarOpen(true)}
@@ -136,15 +134,14 @@ export default function ProductosPage() {
         </button>
       </header>
 
-      {/* Cinta promo */}
       <div className="bg-slate-50 border-b border-emerald-100 p-3 text-center text-sm text-emerald-700">
         <span className="font-semibold">ENVÍO GRATIS</span> en tu primera compra •{" "}
         <span id="novedades" className="font-medium">Novedades</span> cada semana
       </div>
 
-      {/* Contenedor principal */}
+    
       <div className="flex flex-1 p-6 space-x-6">
-        {/* Sidebar - desktop */}
+       
         <aside className="hidden md:block w-64 bg-white p-4 rounded-xl shadow text-sm h-fit border border-slate-200">
           <SidebarContent
             precio={precio}
@@ -153,7 +150,7 @@ export default function ProductosPage() {
           />
         </aside>
 
-        {/* Sidebar - mobile */}
+     
         {sidebarOpen && (
           <div className="fixed inset-0 z-50 md:hidden">
             <div
@@ -191,9 +188,9 @@ export default function ProductosPage() {
           </div>
         )}
 
-        {/* Main content */}
+        
         <main className="flex-1">
-          {/* Barra de búsqueda + filtros */}
+          
           <div className="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 mb-4 text-sm p-3 rounded-xl shadow-md bg-white border border-slate-200">
             <input
               type="text"
@@ -220,12 +217,11 @@ export default function ProductosPage() {
             </div>
           </div>
 
-          {/* Indicador del filtro aplicado */}
           <p className="text-xs text-slate-600 mb-2">
             Mostrando productos con precio ≤ <span className="font-semibold">$MXN{precioTope}</span>
           </p>
 
-          {/* Productos (filtrados por precioTope) */}
+        
           <section
             id="favoritos"
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm"
@@ -251,13 +247,13 @@ export default function ProductosPage() {
         </main>
       </div>
 
-      {/* Footer */}
+
       <Footer />
     </main>
   );
 }
 
-// Sidebar
+
 function SidebarContent({ precio, setPrecio, onApplyPrice }: SidebarContentProps) {
   return (
     <>
@@ -362,10 +358,11 @@ function ProductoCard({
       <h3 className="font-medium leading-tight line-clamp-2 min-h-[40px]">
         {nombre}
       </h3>
-      <p className="text-slate-600 text-xs flex-1 overflow-hidden">{shortDesc}</p>
-      <p className="mt-2 font-semibold text-lg">$MXN{precio}</p>
 
-      {/* Botones inferiores */}
+      <p className="text-slate-600 text-xs overflow-hidden">{shortDesc}</p>
+
+      <p className="mt-1 font-semibold text-lg">$MXN{precio}</p>
+
       <div className="mt-2 grid grid-cols-2 gap-2">
         <button className="w-full rounded-md py-2 text-sm bg-lime-500 hover:bg-lime-600 text-black transition border border-lime-600/60">
           Añadir al carrito
@@ -385,8 +382,7 @@ function ProductoCard({
     </div>
   );
 }
-
-// Footer (igual al que ya tienes)
+// Footer
 function Footer() {
   return (
     <footer id="contacto">
