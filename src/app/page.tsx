@@ -1,145 +1,177 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { FaInstagram, FaYoutube, FaLinkedin, FaFacebook, FaBars } from "react-icons/fa";
+import Image from "next/image";
+import { Eye, EyeOff, Shirt } from "lucide-react";
+import { useRouter } from "next/navigation"; 
 
-export default function Home() {
+export default function MundialStoreAuthPage() {
+  const [showPass, setShowPass] = useState(false);
+  const [password, setPassword] = useState("");
+  const router = useRouter(); 
+
   return (
-    <main className="min-h-screen flex flex-col bg-[#D0C5E0] text-black">
+    <>
 
-      {/* Header */}
-      <header className="w-full bg-[#BFF205] flex items-center justify-between px-4 py-3 border-b border-black md:px-6">
-        <div className="text-2xl font-bold">⚽</div>
+    <main className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-white">
+      <section className="relative hidden lg:block">
+        <Image
+          src="https://media.telemetro.com/p/f838457ab20cdb27a415abb5b72a6780/adjuntos/311/imagenes/018/280/0018280924/1200x675/smart/logo-mundial-2026.png"
+          alt="Logo oficial del Mundial 2026"
+          fill
+          className="object-cover"
+          priority
+          unoptimized
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
+        <div className="relative h-full flex flex-col justify-between p-8">
+          <div className="flex items-center gap-2 text-white/90">
+            <div className="size-9 grid place-items-center rounded-full bg-white/15 backdrop-blur">
+              <Shirt className="size-5" />
+            </div>
+            <span className="font-semibold tracking-wide">MUNDIAL FIT</span>
+          </div>
 
-        {/* Menú hamburguesa para móvil */}
-        <div className="md:hidden">
-          <button className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
-            <FaBars />
-          </button>
+          <div className="max-w-xl text-white">
+            <h1 className="text-4xl sm:text-5xl font-bold leading-tight">
+              El fútbol, a tu estilo.
+            </h1>
+            <p className="mt-6 text-lg sm:text-xl text-white/90">
+              Regístrate para acceder a <span className="font-semibold">preventas</span>,
+              colecciones exclusivas y seguir los lanzamientos de la tienda oficial del
+              Mundial 2026.
+            </p>
+            <ul className="mt-6 space-y-2 text-white/90">
+              <li className="flex gap-2">
+                <span>•</span> Camisetas oficiales de selecciones
+              </li>
+              <li className="flex gap-2">
+                <span>•</span> Ediciones limitadas y personalización
+              </li>
+              <li className="flex gap-2">
+                <span>•</span> Ofertas en los productos y más
+              </li>
+            </ul>
+          </div>
+
+          <div className="text-white/80 text-sm">
+            © {new Date().getFullYear()} Mundial Fit. Todos los derechos reservados.
+          </div>
         </div>
-
-        {/* Navegación para desktop */}
-        <nav className="hidden md:flex gap-3">
-          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
-            Productos
-          </Link>
-          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
-            Soluciones
-          </Link>
-          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
-            Comunidad
-          </Link>
-          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
-            Recursos
-          </Link>
-          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
-            Precios
-          </Link>
-          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
-            Contacto
-          </Link>
-          <Link href="#" className="bg-white text-black px-3 py-1 rounded-md text-sm border border-black">
-            Enlace
-          </Link>
-        </nav>
-
-        {/* Botones de inicio de sesión - ocultos en móvil */}
-        <div className="hidden md:flex gap-2 items-center">
-          <Link href="/" className="bg-white text-black px-4 py-2 rounded-md border border-black text-sm">
-            Iniciar sesión
-          </Link>
-          <Link href="#" className="bg-black text-white px-4 py-2 rounded-md text-sm border border-black">
-            Registrarse
-          </Link>
-        </div>
-      </header>
-
-      {/* Sección principal */}
-      <section className="flex flex-col items-center justify-center flex-1 py-8 px-4 md:py-12">
-        <h1 className="text-3xl font-bold text-center md:text-5xl">Copa Mundial de la FIFA 2026</h1>
-        <p className="text-lg text-black mt-2 font-extrabold text-center md:text-xl">Artículos de fútbol</p>
-
-        {/* Formulario */}
-        <form className="bg-white border rounded-md p-4 mt-6 w-full max-w-sm shadow-md flex flex-col gap-4 md:p-6">
-          <div>
-            <label className="block text-sm mb-1">Nombre</label>
-            <input type="text" className="w-full border rounded-md px-3 py-2" placeholder="Juan" />
-          </div>
-
-          <div>
-            <label className="block text-sm mb-1">Apellido</label>
-            <input type="text" className="w-full border rounded-md px-3 py-2" placeholder="Pérez" />
-          </div>
-
-          <div>
-            <label className="block text-sm mb-1">Correo electrónico</label>
-            <input type="email" className="w-full border rounded-md px-3 py-2" placeholder="correo@ejemplo.com" />
-          </div>
-
-          <div>
-            <label className="block text-sm mb-1">Mensaje</label>
-            <textarea className="w-full border rounded-md px-3 py-2" placeholder="Escribe tu mensaje..." rows={4} />
-          </div>
-
-          <Link
-            href="/productos"
-            className="bg-black text-white w-full text-center py-2 rounded-md font-semibold"
-          >
-            Enviar
-          </Link>
-        </form>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-50 border-t px-6 py-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-gray-600">
-        <div className="flex flex-col gap-2">
-          <div className="flex gap-3 text-xl">
-            <FaFacebook className="hover:text-black cursor-pointer" />
-            <FaInstagram className="hover:text-black cursor-pointer" />
-            <FaYoutube className="hover:text-black cursor-pointer" />
-            <FaLinkedin className="hover:text-black cursor-pointer" />
-          </div>
-        </div>
-
-        <div>
-          <h3 className="font-bold mb-2">Casos de uso</h3>
-          <ul className="space-y-1">
-            <li>Diseño de interfaz de usuario</li>
-            <li>Diseño de experiencia de usuario</li>
-            <li>Wireframing</li>
-            <li>Diagramas</li>
-            <li>Lluvia de ideas</li>
-            <li>Pizarrón en línea</li>
-            <li>Colaboración en equipo</li>
-          </ul>
-        </div>
-
-        <div className="grid grid-cols-2 gap-6">
-          <div>
-            <h3 className="font-bold mb-2">Explorar</h3>
-            <ul className="space-y-1">
-              <li>Diseño</li>
-              <li>Prototipado</li>
-              <li>Características de desarrollo</li>
-              <li>Sistemas de diseño</li>
-              <li>Características de diseño</li>
-              <li>Proceso de diseño</li>
-              <li>FigJam</li>
-            </ul>
+      <section className="flex items-center justify-center p-6 sm:p-10">
+        <div className="w-full max-w-md">
+          <div className="mb-8 flex items-center gap-2 lg:hidden">
+            <div className="size-9 grid place-items-center rounded-full bg-black text-white">
+              <Shirt className="size-5" />
+            </div>
+            <span className="font-semibold tracking-wide">MUNDIAL FIT</span>
           </div>
 
-          <div>
-            <h3 className="font-bold mb-2">Recursos</h3>
-            <ul className="space-y-1">
-              <li>Blog</li>
-              <li>Mejores prácticas</li>
-              <li>Colores</li>
-              <li>Rueda de colores</li>
-              <li>Apoyo</li>
-              <li>Desarrolladores</li>
-              <li>Biblioteca de recursos</li>
-            </ul>
-          </div> 
+          <div className="rounded-2xl border border-zinc-200 shadow-xl p-6 sm:p-8">
+            <h2 className="text-3xl font-bold">Iniciar sesión</h2>
+            <p className="mt-2 text-zinc-600">Accede a tu cuenta para comprar y hacer tus pedidos.</p>
+
+            <form className="mt-8 space-y-5">
+              <div>
+                <label htmlFor="email" className="block text-sm font-medium text-zinc-700">
+                  Correo electrónico
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  placeholder="tu@email.com"
+                  className="mt-2 w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 outline-none ring-0 focus:border-zinc-800"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="password" className="block text-sm font-medium text-zinc-700">
+                  Contraseña
+                </label>
+                <div className="mt-2 relative">
+                  <input
+                    id="password"
+                    type={showPass ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    placeholder="••••••••"
+                    className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 pr-12 outline-none ring-0 focus:border-zinc-800"
+                  />
+                  {password && (
+  <button
+    type="button"
+    aria-label={showPass ? "Ocultar contraseña" : "Mostrar contraseña"}
+    onClick={() => setShowPass((v) => !v)}
+    className="absolute inset-y-0 right-2 grid place-items-center px-2 text-zinc-500 hover:text-zinc-800"
+  >
+    {showPass ? <Eye className="size-5" /> : <EyeOff className="size-5" />}
+  </button>
+)}
+
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between text-sm">
+                <label className="inline-flex items-center gap-2 select-none">
+                  <input type="checkbox" className="size-4 rounded border-zinc-300" />
+                  Recuérdame
+                </label>
+                <Link href="#" className="text-zinc-700 hover:underline">
+                  ¿Has olvidado tu contraseña?
+                </Link>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => router.push("/productos")}
+                className="w-full rounded-xl bg-zinc-900 px-4 py-3 text-white font-medium hover:bg-black focus-visible:outline-none"
+              >
+                Iniciar sesión
+              </button>
+
+              <div className="relative text-center">
+                <span className="px-2 bg-white text-sm text-zinc-500">o</span>
+                <div className="absolute left-0 right-0 top-1/2 -z-10 h-px bg-zinc-200" />
+              </div>
+
+              <button
+                type="button"
+                className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 font-medium hover:bg-zinc-50"
+              >
+                Continuar con Google
+              </button>
+
+              <p className="text-sm text-zinc-600">
+                ¿No dispones de una cuenta?{" "}
+                <Link href="#" className="font-medium text-zinc-900 hover:underline">
+                  Regístrate
+                </Link>
+              </p>
+            </form>
+          </div>
+
+          <div className="mt-6 flex items-center gap-3 text-sm text-zinc-500">
+            <Link href="#" className="hover:underline">
+              Términos
+            </Link>
+            <span>│</span>
+            <Link href="#" className="hover:underline">
+              Privacidad
+            </Link>
+          </div>
         </div>
-      </footer>
+      </section>
     </main>
+
+    <style jsx global>{`
+      input[type="password"]::-ms-reveal,
+      input[type="password"]::-ms-clear { display: none; }
+    `}</style>
+    </>
   );
 }
